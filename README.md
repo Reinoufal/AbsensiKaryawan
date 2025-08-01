@@ -1,66 +1,168 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
 
-## About Laravel
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+          
+# Sistem Absensi Karyawan
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Aplikasi web untuk mengelola absensi karyawan dengan fitur absensi harian dan mingguan, ekspor data, dan manajemen karyawan.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Fitur
 
-## Learning Laravel
+- Multi-role user (Admin, Karyawan Tetap, Karyawan Lepas)
+- Absensi dengan foto dan lokasi
+- Rekap absensi harian dan mingguan
+- Ekspor data ke PDF dan Excel
+- Manajemen data karyawan
+- Perhitungan jam kerja dan lembur otomatis
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Teknologi
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+- Laravel 10
+- PHP 8.3
+- MySQL
+- Tailwind CSS
+- DomPDF
+- Laravel Excel
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Persyaratan Sistem
 
-## Laravel Sponsors
+- PHP >= 8.3
+- Composer
+- MySQL/MariaDB
+- Node.js & NPM
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Instalasi
 
-### Premium Partners
+1. Clone repository
+```bash
+git clone https://github.com/username/absensi-karyawan.git
+cd absensi-karyawan
+```
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+2. Install dependensi PHP
+```bash
+composer install
+```
 
-## Contributing
+3. Install dependensi Node.js
+```bash
+npm install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+4. Salin file .env
+```bash
+cp .env.example .env
+```
 
-## Code of Conduct
+5. Generate key aplikasi
+```bash
+php artisan key:generate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+6. Konfigurasi database di file .env
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=absensi_karyawan
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## Security Vulnerabilities
+7. Jalankan migrasi dan seeder
+```bash
+php artisan migrate --seed
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+8. Compile assets
+```bash
+npm run dev
+```
 
-## License
+9. Jalankan server
+```bash
+php artisan serve
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Penggunaan
+
+### Login Admin
+- Email: admin@example.com
+- Password: password
+
+### Fitur Admin
+1. Dashboard
+   - Statistik total karyawan
+   - Statistik absensi hari ini
+   - Quick actions
+
+2. Manajemen Karyawan
+   - Tambah/edit/hapus karyawan
+   - Atur role dan status aktif
+   - Input data pribadi dan gaji
+
+3. Absensi
+   - Lihat absensi harian
+   - Rekap absensi mingguan
+   - Input absensi karyawan lepas
+   - Ekspor data ke PDF/Excel
+
+### Fitur Karyawan
+1. Absensi
+   - Check-in dengan foto
+   - Check-out dengan foto
+   - Input lokasi otomatis
+
+2. Riwayat Absensi
+   - Lihat riwayat absensi pribadi
+   - Detail jam kerja dan lembur
+
+## Struktur Database
+
+### Users
+- id
+- name
+- email
+- password
+- role (admin/karyawan_tetap/karyawan_lepas)
+- nip
+- jabatan
+- lokasi
+- is_active
+- gaji_pokok
+- tarif_lembur
+
+### Absensi
+- id
+- user_id
+- nama_karyawan
+- tanggal
+- jam_masuk
+- jam_pulang
+- foto_masuk
+- foto_pulang
+- lokasi_input
+- status
+- total_jam
+- jam_lembur
+- keterangan
+- tipe_input
+- admin_id
+- nama_admin
+
+## Kontribusi
+
+1. Fork repository
+2. Buat branch fitur (`git checkout -b fitur-baru`)
+3. Commit perubahan (`git commit -am 'Menambah fitur baru'`)
+4. Push ke branch (`git push origin fitur-baru`)
+5. Buat Pull Request
+
+## Lisensi
+
+MIT License - lihat file [LICENSE](LICENSE) untuk detail.
+
+## Kontak
+
+Jika Anda memiliki pertanyaan atau masukan, silakan buat issue di repository ini.
+        
